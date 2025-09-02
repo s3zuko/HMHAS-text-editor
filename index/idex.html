@@ -1,0 +1,69 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>text editor - Bilie Eilish</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="Images/images__8_-removebg-preview.png"
+      type="image/x-icon"
+    />
+    <link
+      rel="font"
+      href="https://www.freefontdownload.org/en/pragmatica-extended-black.font"
+    />
+  </head>
+  <body>
+    <div class="navbar">
+      <nav>
+        <a href="idex.html">Home</a>
+        <a href="wildflower.html">Wildflower</a>
+        <a href="chihiro.html">Chihiro</a>
+      </nav>
+    </div>
+    <center>
+      <div id="bratFrame">
+        <div id="Output"></div>
+      </div>
+      <input
+        type="text"
+        id="fname"
+        name="fname"
+        autocomplete="off"
+        placeholder="write whatever here..."
+        value="HIT ME HARD AND SOFT"
+      />
+    </center>
+    <script>
+      function fitTextToFrame() {
+        const output = document.getElementById("Output");
+        const frame = document.getElementById("bratFrame");
+        let fontSize = 64; // start large
+        output.style.fontSize = fontSize + "px";
+        while (
+          (output.scrollWidth > frame.clientWidth ||
+            output.scrollHeight > frame.clientHeight) &&
+          fontSize > 10
+        ) {
+          fontSize -= 2;
+          output.style.fontSize = fontSize + "px";
+        }
+      }
+      document.getElementById("fname").addEventListener("input", function () {
+        const input = this.value;
+        document.getElementById("Output").textContent = input;
+        fitTextToFrame();
+      });
+      // Set default text on load
+      document.getElementById("Output").textContent =
+        document.getElementById("fname").value;
+      fitTextToFrame();
+    </script>
+    <center>
+      <p class="copyright">
+        copyright © 2025 to Bilie Eilish & Ahmad Abdullah All rights reserved.
+      </p>
+    </center>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chihiro - Bilie Eilish</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="Images/images__8_-removebg-preview.png"
+      type="image/x-icon"
+    />
+    <link rel="font"
+    href="https://www.freefontdownload.org/en/pragmatica-extended-black.font"
+  </head>
+  <body>
+    <div class="navbar">
+      <nav>
+        <a href="idex.html">Home</a>
+        <a href="wildflower.html">Wildflower</a>
+        <a href="chihiro.html">Chihiro</a>
+      </nav>
+    </div>
+    <center>
+      <div id="bratFrame">
+        <div id="Output"><span style="white-space: nowrap">CHIHIRO</span></div>
+      </div>
+      <button id="playLyricsBtn">Play 🎧</button>
+    </center>
+    <script>
+      // Lyrics data: [timestamp, text, clear]
+      const lyrics = [
+        { time: "01:40", text: "Not today, maybe tomorrow" },
+        { clear: true },
+        { time: "01:46", text: "Open up the door, can you open up the door?" },
+        {
+          time: "01:52",
+          text: "I know you said before you can't cope with any more",
+        },
+        {
+          time: "01:58",
+          text: "You told me it was war, said you'd show me what's in store",
+        },
+        {
+          time: "02:04",
+          text: "I hope it's not for sure, can you open up the door?",
+        },
+        { clear: true },
+        { time: "02:10", text: "Did you take" },
+        { time: "02:14", text: "My love away" },
+        { time: "02:18", text: "From me? Me" },
+        { time: "02:22", text: "Me" },
+        { clear: true },
+      ];
+      function parseTime(t) {
+        if (!t) return 0;
+        const [min, sec] = t.split(":").map(Number);
+        return min * 60 + sec;
+      }
+      function fitTextToFrame() {
+        const output = document.getElementById("Output");
+        const frame = document.getElementById("bratFrame");
+        let fontSize = 64;
+        output.style.fontSize = fontSize + "px";
+        while (
+          (output.scrollWidth > frame.clientWidth ||
+            output.scrollHeight > frame.clientHeight) &&
+          fontSize > 10
+        ) {
+          fontSize -= 2;
+          output.style.fontSize = fontSize + "px";
+        }
+      }
+      async function typeWriter(text, el, speed = 30) {
+        el.textContent = "";
+        for (let i = 0; i < text.length; i++) {
+          el.textContent += text[i];
+          fitTextToFrame();
+          await new Promise((res) => setTimeout(res, speed));
+        }
+      }
+      document
+        .getElementById("playLyricsBtn")
+        .addEventListener("click", async function () {
+          const output = document.getElementById("Output");
+          output.textContent = "";
+          let prevTime = parseTime(lyrics[0].time);
+          for (let i = 0; i < lyrics.length; i++) {
+            const item = lyrics[i];
+            if (item.clear) {
+              await new Promise((res) => setTimeout(res, 3000)); // 3s pause before clear
+              output.textContent = "";
+              continue;
+            }
+            // Find next lyric with a timestamp for accurate timing
+            let nextTime = null;
+            for (let j = i + 1; j < lyrics.length; j++) {
+              if (lyrics[j].time) {
+                nextTime = parseTime(lyrics[j].time);
+                break;
+              }
+              if (lyrics[j].clear) break;
+            }
+            const currTime = parseTime(item.time);
+            let delay = 0;
+            if (nextTime !== null) {
+              delay = (nextTime - currTime) * 1000;
+            }
+            await typeWriter(item.text, output);
+            if (delay > 0) await new Promise((res) => setTimeout(res, delay));
+          }
+        });
+    </script>
+    <center>
+      <p class="copyright">
+        copyright © 2025 to Bilie Eilish & Ahmad Abdullah All rights reserved.
+      </p>
+    </center>
+  </body>
+</html>
